@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+  background:radial-gradient(circle at top,#3a0000,#050000);
+  color:#ffd1dc;
+}
+
+/* LOGIN */
+#loginScreen{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:black;
+  z-index:9999;
+}
+
+#loginBox{
+  width:85%;
+  max-width:320px;
+  background:rgba(20,0,0,0.75);
+  padding:30px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 0 35px #ff2e63;
+}
+
+#password{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+  background:#1b0000;
+  color:white;
+  text-align:center;
+}
+
+#loginBtn{
+  width:100%;
+  margin-top:15px;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#ff2e63;
+  color:white;
+  font-weight:bold;
+}
+
+/* MAIN */
+#main{
+  width:100%;
+  height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  box-sizing:border-box;
+  position:relative;
+}
+
+/* TEXT */
+#text{
+  max-width:420px;
+  white-space:pre-line;
+  line-height:1.8;
+  font-size:1rem;
+}
+
+/* styles */
+.dim{ color:#ffd7df; }
+
+.glow{
+  color:#ff5c7f;
+  text-shadow:0 0 20px #ff2e63;
+}
+
+.glowStrong{
+  color:#ff4d6d;
+  text-shadow:0 0 30px #7a001f,0 0 50px #ff2e63;
+}
+
+/* HEARTBEAT */
+#heartbeat{
+  position:fixed;
+  top:50%;
+  left:50%;
+  width:160px;
+  height:160px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,46,99,0.35),transparent 70%);
+  opacity:0;
+}
+
+.pulse{
+  animation:pulse 0.35s ease;
+}
+
+@keyframes pulse{
+  0%{transform:translate(-50%,-50%) scale(1);}
+  50%{transform:translate(-50%,-50%) scale(1.3);}
+  100%{transform:translate(-50%,-50%) scale(1);}
+}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  animation:floatUp 7s linear forwards;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+
+/* BIG HEART */
+#finalHeart{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  font-size:110px;
+  opacity:0;
+  transition:2s ease;
+  cursor:pointer;
+  filter:drop-shadow(0 0 25px #ff2e63);
+}
+
+/* TAP TEXT */
+#tapText{
+  position:fixed;
+  top:63%;
+  left:50%;
+  transform:translateX(-50%);
+  opacity:0;
+  transition:1s;
+}
+
+/* FINAL BIG TEXT */
+#finalMsg{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0.8);
+  width:100%;
+  text-align:center;
+  opacity:0;
+  transition:2s ease;
+  font-size:2rem;
+  font-weight:bold;
+  color:#ffd7df;
+  text-shadow:0 0 25px #ff2e63,0 0 50px #7a001f;
+}
+
+/* REPLAY */
+#replayBtn{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:12px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff2e63;
+  color:white;
+  opacity:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loginScreen">
+  <div id="loginBox">
+    <h2>Enter Password ❤️</h2>
+    <input id="password" type="password">
+    <button id="loginBtn" onclick="check()">Enter</button>
+  </div>
+</div>
+
+<div id="main">
+  <div id="text"></div>
+</div>
+
+<div id="heartbeat"></div>
+
+<div id="finalHeart">❤️</div>
+<div id="tapText">touch my heart ❤️</div>
+<div id="finalMsg">YOUR HANDSOME IDIOT ❤️💋</div>
+
+<button id="replayBtn" onclick="location.reload()">watch again</button>
+
+<script>
+
+const PASSWORD="hem";
+
+/* 💔 APOLOGY */
+const apology=`
+I’m sorry…
+
+I kept nagging you without realizing how much you were already carrying.
+
+You were giving your best baby… even when tired.
+
+I should’ve been softer.
+
+I see it now ❤️
+`;
+
+/* 👑 PROUD */
+const proud=`
+
+I keep thinking about her…
+
+About how hard she works ❤️
+
+She’s doing nursing every day…
+
+And somehow she still keeps going.
+
+She still shows up.
+Still tries.
+Still gives her best ❤️
+
+And honestly…
+
+I’m so proud of her.
+
+More than I say.
+
+Because I know nursing isn’t easy.
+
+I know she gets tired ❤️
+
+But she keeps fighting anyway.
+
+That strength… that heart…
+
+is beautiful to me.
+
+My princess…
+My nurse…
+My pride 👑❤️
+`;
+
+/* LOGIN */
+function check(){
+  if(document.getElementById("password").value===PASSWORD){
+    document.getElementById("loginScreen").style.display="none";
+    document.getElementById("main").style.display="flex";
+    start();
+  }
+}
+
+/* HEARTS */
+function hearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.innerHTML="❤️";
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+  },400);
+}
+
+/* TYPE */
+function type(text,cls,cb){
+
+  const box=document.getElementById("text");
+  const beat=document.getElementById("heartbeat");
+
+  const el=document.createElement("div");
+  el.className=cls;
+  box.appendChild(el);
+
+  let i=0;
+
+  function run(){
+
+    if(i<text.length){
+
+      el.innerHTML+=text[i];
+
+      beat.style.opacity=1;
+      beat.classList.remove("pulse");
+      void beat.offsetWidth;
+      beat.classList.add("pulse");
+
+      if(el.innerText.includes("I’m so proud of her.")){
+        el.classList.add("glowStrong");
+      }
+
+      i++;
+
+      let delay=60;
+      if(text[i]==="…"||text[i]===".") delay=180;
+
+      setTimeout(run,delay);
+
+    }else{
+      setTimeout(cb,1200);
+    }
+  }
+
+  run();
+}
+
+/* START */
+function start(){
+  hearts();
+
+  type(apology,"dim",()=>{
+    setTimeout(()=>{
+      type(proud,"glow",()=>{
+        showHeart();
+      });
+    },1800);
+  });
+}
+
+/* HEART */
+function showHeart(){
+
+  const heart=document.getElementById("finalHeart");
+  const tap=document.getElementById("tapText");
+  const msg=document.getElementById("finalMsg");
+  const box=document.getElementById("text");
+
+  box.style.opacity=0;
+
+  setTimeout(()=>{
+    heart.style.opacity=1;
+    heart.style.transform="translate(-50%,-50%) scale(1.2)";
+    tap.style.opacity=1;
+  },1500);
+
+  heart.onclick=()=>{
+
+    tap.style.opacity=0;
+
+    /* 💋 FULL SCREEN KISSES */
+    for(let i=0;i<120;i++){
+      setTimeout(()=>{
+        const k=document.createElement("div");
+        k.innerHTML="💋";
+        k.style.position="fixed";
+        k.style.left=Math.random()*100+"vw";
+        k.style.top=Math.random()*100+"vh";
+        k.style.fontSize=(16+Math.random()*30)+"px";
+        k.style.zIndex=9999;
+
+        document.body.appendChild(k);
+
+        const x=(Math.random()-0.5)*800;
+        const y=(Math.random()-0.5)*800;
+
+        k.animate([
+          {transform:"scale(0.5)",opacity:1},
+          {transform:`translate(${x}px,${y}px) scale(1.8)`,opacity:0}
+        ],{duration:1200});
+
+        setTimeout(()=>k.remove(),1200);
+      },i*15);
+    }
+
+    setTimeout(()=>{
+      msg.style.opacity=1;
+    },800);
+
+    document.getElementById("replayBtn").style.opacity=1;
+  };
+}
+
+</script>
+
+</body>
+</html>
